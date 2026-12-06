@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance System</title>
+    <style>
+        /* Simple, clean CSS styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafb;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        header h1 { margin: 0 0 10px 0; }
+        header p { margin: 0; font-size: 18px; color: #cbd5e1; }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 { color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+
+        .img-container { text-align: center; margin: 30px 0; }
+        .img-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .btn:hover { background-color: #1d4ed8; }
+
+        footer { text-align: center; padding: 20px; color: #64748b; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Smart Attendance System</h1>
+        <p>Automated Face Recognition using Computer Vision</p>
+    </header>
+
+    <div class="container">
+
+        <div class="img-container">
+            <!-- Make sure this path matches where your image is located -->
+            <img src="https://raw.githubusercontent.com/QuemadaJohn/Smart-Attendance-Project/main/src/outputs/UI_img.png" alt="UI Screenshot">
+        </div>
+
+        <div class="card">
+            <h2>About the Project</h2>
+            <p>This is a Python-based desktop application that uses AI to identify students via webcam and automatically logs their attendance to a daily CSV file. It features a live face recognition feed, an automated registration module, and a real-time attendance viewer.</p>
+        </div>
+
+        <div class="card">
+            <h2>Key Features</h2>
+            <ul>
+                <li><strong>Real-Time Recognition:</strong> Detects and identifies faces instantly.</li>
+                <li><strong>Live Registration:</strong> Add new students via a 3-second countdown button.</li>
+                <li><strong>Duplicate Prevention:</strong> Won't log the same person twice in one day.</li>
+                <li><strong>Easy Export:</strong> One click to open the daily attendance log.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>How to Run</h2>
+            <p>1. Clone the repository:<br>
+            <code>git clone https://github.com/QuemadaJohn/Smart-Attendance-Project.git</code></p>
+            <p>2. Install dependencies:<br>
+            <code>pip install -r requirements.txt</code></p>
+            <p>3. Launch the application:<br>
+            <code>python app.py</code></p>
+
+            <a href="https://github.com/QuemadaJohn/Smart-Attendance-Project" class="btn">View Source Code on GitHub</a>
+        </div>
+
+    </div>
+
+    <footer>
+        Created by John Quemada | Computer Vision Project
+    </footer>
+
+</body>
+</html>

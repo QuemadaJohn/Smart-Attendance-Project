@@ -3,133 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Computer Vision Project - Smart Attendance</title>
+    <title>Smart Attendance System - Documentation</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Header Section -->
-    <header class="main-header">
-        <div class="profile">
-            <div class="icon-box">👁️</div>
-            <div>
-                <div class="badge-row">
-                    <span class="badge">CST 106</span>
-                    <span class="badge-sub">Perception & Computer Vision • Final Project</span>
-                </div>
-                <h1>Smart Attendance System</h1>
-                <p>Student: <strong>John Quemada</strong> | Section: BSCS 4B</p>
-            </div>
-        </div>
-        <div class="header-actions">
-            <a href="https://github.com/QuemadaJohn/Smart-Attendance-Project" class="btn secondary" target="_blank">View Repository</a>
-        </div>
+    <!-- Top Header -->
+    <header class="top-nav">
+        <div class="logo">Smart Attendance System</div>
+        <a href="https://github.com/QuemadaJohn/Smart-Attendance-Project" class="btn-outline" target="_blank">View GitHub Repo →</a>
     </header>
 
-    <!-- Navigation Tabs -->
-    <div class="tabs">
-        <button class="tab active">All (3)</button>
-        <button class="tab">Image Processing</button>
-        <button class="tab">Deep Learning (2)</button>
-        <div class="search-bar">
-            <input type="text" placeholder="Filter labs by name or topic...">
-        </div>
-    </div>
+    <main class="container">
 
-    <!-- Grid Layout for Cards -->
-    <div class="grid-container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="badge">COMPUTER VISION PROJECT</span>
+            <h1>Face Recognition Attendance</h1>
+            <p>A minimalist, real-time attendance system built with Python, OpenCV, and DeepFace.</p>
+        </section>
 
-        <!-- Card 1: UI -->
-        <div class="card border-blue">
-            <div class="card-header">
-                <span class="card-tag blue">Lab 01</span>
-                <span class="status ready">● Ready</span>
-            </div>
-            <h2>Live Camera Feed & UI</h2>
-            <p>Python Tkinter interface with real-time OpenCV webcam feed, Start/Stop controls, and Registration buttons.</p>
-            <div class="card-actions">
-                <button class="btn primary" onclick="openModal('modal1')">▶ Launch View</button>
-                <button class="btn secondary">Report</button>
-            </div>
-        </div>
+        <!-- Divider -->
+        <hr class="divider">
 
-        <!-- Card 2: AI Model -->
-        <div class="card border-purple">
-            <div class="card-header">
-                <span class="card-tag purple">Lab 02</span>
-                <span class="status ready">● Ready</span>
+        <!-- Info Grid (Like the reference) -->
+        <section class="info-grid">
+            <div class="info-row">
+                <span class="label">STUDENT</span>
+                <span class="value">John Quemada</span>
             </div>
-            <h2>Face Detection & Recognition</h2>
-            <p>Using RetinaFace for detection and VGG-Face to extract 128D embeddings. Evaluated with a strict Cosine distance threshold.</p>
-            <div class="card-actions">
-                <button class="btn primary" onclick="openModal('modal2')">▶ View Metrics</button>
-                <button class="btn secondary">Report</button>
+            <div class="info-row">
+                <span class="label">FRAMEWORK</span>
+                <span class="value">Tkinter + DeepFace</span>
             </div>
-        </div>
+            <div class="info-row">
+                <span class="label">ACCURACY</span>
+                <span class="value">100% (Validation Split)</span>
+            </div>
+            <div class="info-row">
+                <span class="label">SPEED</span>
+                <span class="value">15 - 20 FPS</span>
+            </div>
+        </section>
 
-        <!-- Card 3: Data Logging -->
-        <div class="card border-green">
-            <div class="card-header">
-                <span class="card-tag green">Lab 03</span>
-                <span class="status ready">● Ready</span>
-            </div>
-            <h2>Data Logging & Registration</h2>
-            <p>Automated CSV logging with time-stamping and duplicate prevention. 3-second countdown automated photo capture.</p>
-            <div class="card-actions">
-                <button class="btn primary" onclick="openModal('modal3')">▶ View CSV Data</button>
-                <button class="btn secondary">Report</button>
-            </div>
-        </div>
+        <hr class="divider">
 
-    </div>
+        <!-- Cards Section -->
+        <section class="cards">
 
-    <!-- Status Footer -->
-    <div class="footer-status">
-        <p>Pick any lab card to view its interactive metrics or CSV output.</p>
-        <span class="status-badge">● 3 / 3 Interactive Labs Ready</span>
-    </div>
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Live Interface</h2>
+                    <span class="status-dot"></span>
+                </div>
+                <p>The Tkinter GUI running real-time OpenCV webcam feed with bounding boxes and CSV logging.</p>
+                <button class="btn-primary" onclick="openModal('modal1')">Launch View</button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Evaluation Metrics</h2>
+                    <span class="status-dot"></span>
+                </div>
+                <p>100% Macro-F1 Score achieved using VGG-Face embeddings and strict Cosine distance.</p>
+                <button class="btn-primary" onclick="openModal('modal2')">View Matrix</button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Data Logging</h2>
+                    <span class="status-dot"></span>
+                </div>
+                <p>Automated CSV appending with timestamping and duplicate prevention logic.</p>
+                <button class="btn-primary" onclick="openModal('modal3')">View CSV</button>
+            </div>
+
+        </section>
+    </main>
 
     <!-- Modals (Pop-ups) -->
-
-    <!-- Modal 1 -->
     <div id="modal1" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeModal('modal1')">&times;</span>
             <h2>Live Application Interface</h2>
-            <p>This is the Tkinter GUI built for the attendance system.</p>
-            <!-- Change this link if your image is elsewhere -->
-            <img src="app_screenshot.png" alt="UI Screenshot" style="width:100%; max-height: 500px; object-fit: contain; border-radius: 8px; margin-top: 15px;">
+            <img src="UI_img.png" alt="UI Screenshot">
         </div>
     </div>
 
-    <!-- Modal 2 -->
     <div id="modal2" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeModal('modal2')">&times;</span>
-            <h2>Evaluation Metrics</h2>
-            <p>100% Macro-F1 Score achieved using Cosine Distance.</p>
-            <!-- Change this link if your image is elsewhere -->
-            <img src="confusion_matrix.png" alt="Confusion Matrix" style="width:100%; max-height: 500px; object-fit: contain; border-radius: 8px; margin-top: 15px;">
+            <h2>Confusion Matrix</h2>
+            <img src="confusion_matrix.png" alt="Confusion Matrix">
         </div>
     </div>
 
-    <!-- Modal 3 -->
     <div id="modal3" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeModal('modal3')">&times;</span>
-            <h2>Attendance Logging</h2>
-            <p>Data is saved automatically without duplicates.</p>
+            <h2>Attendance CSV Output</h2>
             <pre>
 Name,Date,Time
-John,2026-11-20,10:15:30
-Brad,2026-11-20,10:16:45
-            </pre>
+John Quemada,2026-11-20,10:15:30
+Test Student,2026-11-20,10:16:45</pre>
         </div>
     </div>
 
     <script>
         function openModal(id) {
-            document.getElementById(id).style.display = "block";
+            document.getElementById(id).style.display = "flex";
         }
         function closeModal(id) {
             document.getElementById(id).style.display = "none";

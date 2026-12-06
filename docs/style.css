@@ -201,6 +201,8 @@ p { margin: 0; font-size: 14px; color: var(--text-muted); }
     max-width: 800px;
     border-radius: 12px;
     position: relative;
+    max-height: 85vh; /* NEW: Stops it from going off screen */
+    overflow-y: auto; /* NEW: Adds a scrollbar if needed */
 }
 
 .close {

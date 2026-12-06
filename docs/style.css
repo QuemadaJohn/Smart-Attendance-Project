@@ -1,0 +1,224 @@
+:root {
+    --bg-color: #0b1120;         /* Dark background */
+    --card-bg: #151e31;          /* Card background */
+    --border-color: #24334a;     /* Card borders */
+    --text-main: #f1f5f9;        /* White text */
+    --text-muted: #94a3b8;       /* Grey text */
+    --primary-blue: #0ea5e9;     /* Button Blue */
+    --green: #10b981;            /* Status Green */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+}
+
+/* --- Header Section --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    margin-bottom: 20px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-box {
+    font-size: 30px;
+    background: #1e293b;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+.badge-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.badge {
+    background: #334155;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: white;
+}
+
+.badge-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+h1 { margin: 0 0 5px 0; font-size: 26px; }
+p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+/* --- Tabs --- */
+.tabs {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.tab {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.tab.active {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.search-bar input {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-left: 20px;
+    width: 300px;
+    font-size: 14px;
+}
+
+/* --- Grid Layout --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* --- Cards --- */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border-top: 4px solid var(--border-color); /* Default border */
+}
+
+/* Colored Borders for Cards */
+.card.border-blue { border-top-color: var(--primary-blue); }
+.card.border-purple { border-top-color: #a855f7; }
+.card.border-green { border-top-color: var(--green); }
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.card-tag {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.card-tag.blue { background: rgba(14, 165, 233, 0.2); color: var(--primary-blue); }
+.card-tag.purple { background: rgba(168, 85, 247, 0.2); color: #a855f7; }
+.card-tag.green { background: rgba(16, 185, 129, 0.2); color: var(--green); }
+
+.status.ready { color: var(--green); font-size: 12px; font-weight: bold; }
+
+.card h2 { margin: 0 0 10px 0; font-size: 20px; }
+.card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; flex-grow: 1; }
+
+/* --- Buttons --- */
+.card-actions { display: flex; gap: 10px; margin-top: 20px; }
+.btn {
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s;
+    text-align: center;
+}
+.btn.primary { background: var(--primary-blue); color: white; flex: 1; }
+.btn.primary:hover { background: #0284c7; }
+.btn.secondary { background: #1e293b; color: white; border: 1px solid var(--border-color); text-decoration: none; }
+.btn.secondary:hover { background: #334155; }
+
+/* --- Footer Status --- */
+.footer-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    padding: 15px 20px;
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    font-size: 13px;
+    color: var(--text-muted);
+}
+.status-badge {
+    color: var(--green);
+    font-weight: bold;
+}
+
+/* --- Modals (Pop-ups) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 5% auto;
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    width: 80%;
+    max-width: 800px;
+    border-radius: 12px;
+    position: relative;
+}
+
+.close {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close:hover { color: white; }
+
+pre {
+    background: var(--bg-color);
+    padding: 15px;
+    border-radius: 8px;
+    color: var(--green);
+    overflow-x: auto;
+    font-size: 15px;
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Vision Project - Smart Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="profile">
+            <div class="icon-box">👁️</div>
+            <div>
+                <div class="badge-row">
+                    <span class="badge">CST 106</span>
+                    <span class="badge-sub">Perception & Computer Vision • Final Project</span>
+                </div>
+                <h1>Smart Attendance System</h1>
+                <p>Student: <strong>John Quemada</strong> | Section: BSCS 4B</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="https://github.com/QuemadaJohn/Smart-Attendance-Project" class="btn secondary" target="_blank">View Repository</a>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+        <button class="tab active">All (3)</button>
+        <button class="tab">Image Processing</button>
+        <button class="tab">Deep Learning (2)</button>
+        <div class="search-bar">
+            <input type="text" placeholder="Filter labs by name or topic...">
+        </div>
+    </div>
+
+    <!-- Grid Layout for Cards -->
+    <div class="grid-container">
+
+        <!-- Card 1: UI -->
+        <div class="card border-blue">
+            <div class="card-header">
+                <span class="card-tag blue">Lab 01</span>
+                <span class="status ready">● Ready</span>
+            </div>
+            <h2>Live Camera Feed & UI</h2>
+            <p>Python Tkinter interface with real-time OpenCV webcam feed, Start/Stop controls, and Registration buttons.</p>
+            <div class="card-actions">
+                <button class="btn primary" onclick="openModal('modal1')">▶ Launch View</button>
+                <button class="btn secondary">Report</button>
+            </div>
+        </div>
+
+        <!-- Card 2: AI Model -->
+        <div class="card border-purple">
+            <div class="card-header">
+                <span class="card-tag purple">Lab 02</span>
+                <span class="status ready">● Ready</span>
+            </div>
+            <h2>Face Detection & Recognition</h2>
+            <p>Using RetinaFace for detection and VGG-Face to extract 128D embeddings. Evaluated with a strict Cosine distance threshold.</p>
+            <div class="card-actions">
+                <button class="btn primary" onclick="openModal('modal2')">▶ View Metrics</button>
+                <button class="btn secondary">Report</button>
+            </div>
+        </div>
+
+        <!-- Card 3: Data Logging -->
+        <div class="card border-green">
+            <div class="card-header">
+                <span class="card-tag green">Lab 03</span>
+                <span class="status ready">● Ready</span>
+            </div>
+            <h2>Data Logging & Registration</h2>
+            <p>Automated CSV logging with time-stamping and duplicate prevention. 3-second countdown automated photo capture.</p>
+            <div class="card-actions">
+                <button class="btn primary" onclick="openModal('modal3')">▶ View CSV Data</button>
+                <button class="btn secondary">Report</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Status Footer -->
+    <div class="footer-status">
+        <p>Pick any lab card to view its interactive metrics or CSV output.</p>
+        <span class="status-badge">● 3 / 3 Interactive Labs Ready</span>
+    </div>
+
+    <!-- Modals (Pop-ups) -->
+
+    <!-- Modal 1 -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal1')">&times;</span>
+            <h2>Live Application Interface</h2>
+            <p>This is the Tkinter GUI built for the attendance system.</p>
+            <!-- Change this link if your image is elsewhere -->
+            <img src="https://raw.githubusercontent.com/QuemadaJohn/Smart-Attendance-Project/main/src/outputs/UI_img.png" alt="UI Screenshot" style="width:100%; border-radius: 8px; margin-top: 15px;">
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal2')">&times;</span>
+            <h2>Evaluation Metrics</h2>
+            <p>100% Macro-F1 Score achieved using Cosine Distance.</p>
+            <!-- Change this link if your image is elsewhere -->
+            <img src="https://raw.githubusercontent.com/QuemadaJohn/Smart-Attendance-Project/main/src/outputs/eval/confusion_matrix.png" alt="Confusion Matrix" style="width:100%; border-radius: 8px; margin-top: 15px;">
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal3')">&times;</span>
+            <h2>Attendance Logging</h2>
+            <p>Data is saved automatically without duplicates.</p>
+            <pre>
+Name,Date,Time
+John,2026-11-20,10:15:30
+Brad,2026-11-20,10:16:45
+            </pre>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).style.display = "block";
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
